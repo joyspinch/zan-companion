@@ -1,0 +1,172 @@
+{
+  "desktop_companion_awareness": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_awareness.out",
+    "src": "tests/conformance/desktop_companion_awareness.zan"
+  },
+  "desktop_companion_bond_audit_pacer": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_bond_audit_pacer.out",
+    "src": "tests/conformance/desktop_companion_bond_audit_pacer.zan"
+  },
+  "desktop_companion_cadence_radio_fortune": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_cadence_radio_fortune.out",
+    "src": "tests/conformance/desktop_companion_cadence_radio_fortune.zan"
+  },
+  "desktop_companion_checkin_shop_drop": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_checkin_shop_drop.out",
+    "src": "tests/conformance/desktop_companion_checkin_shop_drop.zan"
+  },
+  "desktop_companion_dialogue_wardrobe_rules": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_dialogue_wardrobe_rules.out",
+    "src": "tests/conformance/desktop_companion_dialogue_wardrobe_rules.zan"
+  },
+  "desktop_companion_distraction_notes_light": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_distraction_notes_light.out",
+    "src": "tests/conformance/desktop_companion_distraction_notes_light.zan"
+  },
+  "desktop_companion_dock_needs_digest": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_dock_needs_digest.out",
+    "src": "tests/conformance/desktop_companion_dock_needs_digest.zan"
+  },
+  "desktop_companion_drink_break_craft": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_drink_break_craft.out",
+    "src": "tests/conformance/desktop_companion_drink_break_craft.zan"
+  },
+  "desktop_companion_engagement_ipc": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_engagement_ipc.out",
+    "src": "tests/conformance/desktop_companion_engagement_ipc.zan"
+  },
+  "desktop_companion_eyerest_breathe_goals": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_eyerest_breathe_goals.out",
+    "src": "tests/conformance/desktop_companion_eyerest_breathe_goals.zan"
+  },
+  "desktop_companion_follow_prefs_journal": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_follow_prefs_journal.out",
+    "src": "tests/conformance/desktop_companion_follow_prefs_journal.zan"
+  },
+  "desktop_companion_habit_dock_sleep": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_habit_dock_sleep.out",
+    "src": "tests/conformance/desktop_companion_habit_dock_sleep.zan"
+  },
+  "desktop_companion_habit_voice_backup": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_habit_voice_backup.out",
+    "src": "tests/conformance/desktop_companion_habit_voice_backup.zan"
+  },
+  "desktop_companion_interaction": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_interaction.out",
+    "src": "tests/conformance/desktop_companion_interaction.zan"
+  },
+  "desktop_companion_kit": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_kit.out",
+    "src": "tests/conformance/desktop_companion_kit.zan"
+  },
+  "desktop_companion_meeting_petcare_timer": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_meeting_petcare_timer.out",
+    "src": "tests/conformance/desktop_companion_meeting_petcare_timer.zan"
+  },
+  "desktop_companion_notes_garden_perch": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_notes_garden_perch.out",
+    "src": "tests/conformance/desktop_companion_notes_garden_perch.zan"
+  },
+  "desktop_companion_os_hidpi_notify": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_os_hidpi_notify.out",
+    "src": "tests/conformance/desktop_companion_os_hidpi_notify.zan"
+  },
+  "desktop_companion_path_power_deeplink": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_path_power_deeplink.out",
+    "src": "tests/conformance/desktop_companion_path_power_deeplink.zan"
+  },
+  "desktop_companion_platform_adapters": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_platform_adapters.out",
+    "src": "tests/conformance/desktop_companion_platform_adapters.zan"
+  },
+  "desktop_companion_pomodoro_bond_theme": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_pomodoro_bond_theme.out",
+    "src": "tests/conformance/desktop_companion_pomodoro_bond_theme.zan"
+  },
+  "desktop_companion_pomodoro_vitals": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_pomodoro_vitals.out",
+    "src": "tests/conformance/desktop_companion_pomodoro_vitals.zan"
+  },
+  "desktop_companion_posture_clipboard_idle": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_posture_clipboard_idle.out",
+    "src": "tests/conformance/desktop_companion_posture_clipboard_idle.zan"
+  },
+  "desktop_companion_power_life": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_power_life.out",
+    "src": "tests/conformance/desktop_companion_power_life.zan"
+  },
+  "desktop_companion_production": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_production.out",
+    "src": "tests/conformance/desktop_companion_production.zan"
+  },
+  "desktop_companion_quests_routine_dnd": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_quests_routine_dnd.out",
+    "src": "tests/conformance/desktop_companion_quests_routine_dnd.zan"
+  },
+  "desktop_companion_runtime": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_runtime.out",
+    "src": "tests/conformance/desktop_companion_runtime.zan"
+  },
+  "desktop_companion_schedule_gacha_clipboard": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_schedule_gacha_clipboard.out",
+    "src": "tests/conformance/desktop_companion_schedule_gacha_clipboard.zan"
+  },
+  "desktop_companion_snap_reminder_badges": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_snap_reminder_badges.out",
+    "src": "tests/conformance/desktop_companion_snap_reminder_badges.zan"
+  },
+  "desktop_companion_stretch_streak_chime": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_stretch_streak_chime.out",
+    "src": "tests/conformance/desktop_companion_stretch_streak_chime.zan"
+  },
+  "desktop_companion_telemetry_shortcut_theme": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_telemetry_shortcut_theme.out",
+    "src": "tests/conformance/desktop_companion_telemetry_shortcut_theme.zan"
+  },
+  "desktop_companion_theme_physics_idle": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_theme_physics_idle.out",
+    "src": "tests/conformance/desktop_companion_theme_physics_idle.zan"
+  },
+  "desktop_companion_tray_skin_pomo": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_tray_skin_pomo.out",
+    "src": "tests/conformance/desktop_companion_tray_skin_pomo.zan"
+  },
+  "desktop_companion_weather_milestone_snap": {
+    "arc": true,
+    "out": "tests/conformance/desktop_companion_weather_milestone_snap.out",
+    "src": "tests/conformance/desktop_companion_weather_milestone_snap.zan"
+  }
+}
