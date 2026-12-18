@@ -4,7 +4,7 @@ Desktop companion domain modules (pomodoro, wellness, habits, pet state, dialogu
 
 ## Local development
 
-Place this checkout at `packages/Zan.Companion` in your Zan project. The package manifest is [zan.pkg](zan.pkg) and the sources are under [src/](src/).
+Place this checkout at `.zan-packages/Zan.Companion` in your Zan project. The package manifest is [zan.pkg](zan.pkg) and the sources are under [src/](src/).
 
 Direct dependencies
 
