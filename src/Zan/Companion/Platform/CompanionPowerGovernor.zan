@@ -75,7 +75,7 @@ public class CompanionPowerGovernor {
                 }
             }
         }
-        #elif LINUX
+        #elif LINUX && !ANDROID && !OHOS
         PowerStatus ps = Power.GetStatus();
         info.OnAcPower = !ps.onBattery;
         info.HasBattery = ps.batteryPercent >= 0;
