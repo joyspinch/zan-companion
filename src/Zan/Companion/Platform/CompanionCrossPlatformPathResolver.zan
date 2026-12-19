@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 
 namespace Zan.Companion.Platform;
 
@@ -62,21 +63,21 @@ public class CompanionCrossPlatformPathResolver {
     }
 
     private static string NormalizeSlashes(string s) {
-        string outStr = "";
+        StringBuilder sb = new StringBuilder(s.Length);
         bool prevSlash = false;
         for (int i = 0; i < s.Length; i = i + 1) {
             int ch = s[i] & 255;
             if (ch == 92 || ch == 47) { // '\' or '/'
                 if (!prevSlash) {
-                    outStr = outStr + "/";
+                    sb.Append("/");
                     prevSlash = true;
                 }
             } else {
-                outStr = outStr + s.Substring(i, 1);
+                sb.Append(s.Substring(i, 1));
                 prevSlash = false;
             }
         }
-        return outStr;
+        return sb.ToString();
     }
 
     private static bool HasDrivePrefix(string s) {

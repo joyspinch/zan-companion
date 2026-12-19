@@ -106,29 +106,35 @@ public static class CompanionStateStore {
 
     private static string Serialize(CompanionProfile p) {
         string crc = ComputeChecksum(p);
-        string json = "{"
-            + "\"schema\":" + Convert.ToString(p.SchemaVersion) + ","
-            + "\"monitor\":" + Convert.ToString(p.MonitorIndex) + ","
-            + "\"x\":" + Convert.ToString(p.WindowX) + ","
-            + "\"y\":" + Convert.ToString(p.WindowY) + ","
-            + "\"corner\":" + Convert.ToString(p.DockCornerCode) + ","
-            + "\"topMost\":" + (p.TopMost ? "true" : "false") + ","
-            + "\"clickThrough\":" + (p.ClickThrough ? "true" : "false") + ","
-            + "\"hideOnFullscreen\":" + (p.HideOnFullscreen ? "true" : "false") + ","
-            + "\"autoStart\":" + (p.AutoStart ? "true" : "false") + ","
-            + "\"totalSec\":" + Convert.ToString(p.TotalCompanionSeconds) + ","
-            + "\"savedAt\":" + Convert.ToString(p.LastSavedUnixSec) + ","
-            + "\"extras\":{";
+        StringBuilder sb = new StringBuilder(256);
+        sb.Append("{\"schema\":"); sb.Append(Convert.ToString(p.SchemaVersion));
+        sb.Append(",\"monitor\":"); sb.Append(Convert.ToString(p.MonitorIndex));
+        sb.Append(",\"x\":"); sb.Append(Convert.ToString(p.WindowX));
+        sb.Append(",\"y\":"); sb.Append(Convert.ToString(p.WindowY));
+        sb.Append(",\"corner\":"); sb.Append(Convert.ToString(p.DockCornerCode));
+        sb.Append(",\"topMost\":"); sb.Append(p.TopMost ? "true" : "false");
+        sb.Append(",\"clickThrough\":"); sb.Append(p.ClickThrough ? "true" : "false");
+        sb.Append(",\"hideOnFullscreen\":"); sb.Append(p.HideOnFullscreen ? "true" : "false");
+        sb.Append(",\"autoStart\":"); sb.Append(p.AutoStart ? "true" : "false");
+        sb.Append(",\"totalSec\":"); sb.Append(Convert.ToString(p.TotalCompanionSeconds));
+        sb.Append(",\"savedAt\":"); sb.Append(Convert.ToString(p.LastSavedUnixSec));
+        sb.Append(",\"extras\":{");
         bool first = true;
         if (p.Extras != null) {
             foreach (string k in p.Extras) {
-                if (!first) { json = json + ","; }
+                if (!first) { sb.Append(","); }
                 first = false;
-                json = json + "\"" + EscapeJson(k) + "\":\"" + EscapeJson(p.Extras[k]) + "\"";
+                sb.Append("\"");
+                sb.Append(EscapeJson(k));
+                sb.Append("\":\"");
+                sb.Append(EscapeJson(p.Extras[k]));
+                sb.Append("\"");
             }
         }
-        json = json + "},\"crc\":\"" + crc + "\"}";
-        return json;
+        sb.Append("},\"crc\":\"");
+        sb.Append(crc);
+        sb.Append("\"}");
+        return sb.ToString();
     }
 
     private static CompanionProfile TryParseValidated(string text) {
