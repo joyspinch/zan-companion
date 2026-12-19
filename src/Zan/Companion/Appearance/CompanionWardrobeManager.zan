@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace Zan.Companion.Appearance;
 
 // 商业桌面陪伴衣橱与外观装扮管理器：
@@ -93,11 +95,14 @@ public class CompanionWardrobeManager {
 
     // 输出稳定格式 "slot=item;slot2=item2" 供存档持久化。
     public string SerializeEquipped() {
-        string acc = "";
+        if (this.equipped == null || this.equipped.Count == 0) { return ""; }
+        StringBuilder sb = new StringBuilder();
         for (int i = 0; i < this.equipped.Count; i = i + 1) {
-            if (i > 0) { acc = acc + ";"; }
-            acc = acc + this.equipped[i].Slot + "=" + this.equipped[i].ItemId;
+            if (i > 0) { sb.Append(";"); }
+            sb.Append(this.equipped[i].Slot);
+            sb.Append("=");
+            sb.Append(this.equipped[i].ItemId);
         }
-        return acc;
+        return sb.ToString();
     }
 }
