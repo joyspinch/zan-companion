@@ -157,11 +157,18 @@ public class CompanionPreferenceStore {
                 if (sb == null) { sb = new StringBuilder(n); }
                 if (i > start) { ((StringBuilder)sb).Append(s.Substring(start, i - start)); }
                 char nxt = s[i + 1];
-                if (nxt == 'n') { ((StringBuilder)sb).Append("\n"); }
-                else if (nxt == 'e') { ((StringBuilder)sb).Append("="); }
-                else { ((StringBuilder)sb).Append(s.Substring(i + 1, 1)); }
-                i = i + 2;
-                start = i;
+                if (nxt == 'n') {
+                    ((StringBuilder)sb).Append("\n");
+                    i = i + 2;
+                    start = i;
+                } else if (nxt == 'e') {
+                    ((StringBuilder)sb).Append("=");
+                    i = i + 2;
+                    start = i;
+                } else {
+                    start = i + 1;
+                    i = i + 2;
+                }
             } else {
                 i = i + 1;
             }

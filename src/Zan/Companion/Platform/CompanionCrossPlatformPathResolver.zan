@@ -63,21 +63,28 @@ public class CompanionCrossPlatformPathResolver {
     }
 
     private static string NormalizeSlashes(string s) {
-        StringBuilder sb = new StringBuilder(s.Length);
+        if (s.IndexOf("\\") < 0 && s.IndexOf("//") < 0) { return s; }
+        byte[] buf = new byte[s.Length];
+        int outLen = 0;
         bool prevSlash = false;
         for (int i = 0; i < s.Length; i = i + 1) {
             int ch = s[i] & 255;
-            if (ch == 92 || ch == 47) { // '\' or '/'
+            if (ch == 92 || ch == 47) {
                 if (!prevSlash) {
-                    sb.Append("/");
+                    buf[outLen] = (byte)47;
+                    outLen = outLen + 1;
                     prevSlash = true;
                 }
             } else {
-                sb.Append(s.Substring(i, 1));
+                buf[outLen] = (byte)ch;
+                outLen = outLen + 1;
                 prevSlash = false;
             }
         }
-        return sb.ToString();
+        if (outLen == buf.Length) { return Encoding.UTF8.GetString(buf); }
+        byte[] exact = new byte[outLen];
+        if (outLen > 0) { NativeMemory.Copy((nint)exact, (nint)buf, outLen); }
+        return Encoding.UTF8.GetString(exact);
     }
 
     private static bool HasDrivePrefix(string s) {
