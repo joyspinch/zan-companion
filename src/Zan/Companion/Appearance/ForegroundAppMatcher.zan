@@ -65,3 +65,8 @@ public class ForegroundAppMatcher {
         return CompanionMood.Default;
     }
 }
+
+internal class AppMoodRule {
+    public string KeywordLower;
+    public int Mood;
+}
