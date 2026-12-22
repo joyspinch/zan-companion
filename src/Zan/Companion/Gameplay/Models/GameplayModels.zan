@@ -1,0 +1,198 @@
+namespace Zan.Companion.Gameplay;
+
+// 桌宠互动成就徽章条目。
+public class AchievementBadgeRecord {
+    public string BadgeId;
+    public int TargetCount;
+    public int CurrentCount;
+    public int RewardCoins;
+    public bool Unlocked;
+    public bool RewardClaimed;
+
+    public AchievementBadgeRecord(string badgeId, int targetCount, int rewardCoins) {
+        this.BadgeId = badgeId != null ? badgeId : "";
+        this.TargetCount = targetCount > 0 ? targetCount : 1;
+        this.CurrentCount = 0;
+        this.RewardCoins = rewardCoins > 0 ? rewardCoins : 0;
+        this.Unlocked = false;
+        this.RewardClaimed = false;
+    }
+}
+
+// 桌宠羁绊等级里程碑解锁项。
+public class BondMilestoneUnlock {
+    public int RequiredLevel;
+    public string UnlockId;
+
+    public BondMilestoneUnlock(int requiredLevel, string unlockId) {
+        this.RequiredLevel = requiredLevel > 0 ? requiredLevel : 1;
+        this.UnlockId = unlockId != null ? unlockId : "";
+    }
+}
+
+// 桌面宠物/虚拟伙伴当前情绪状态。
+public enum CompanionMoodState {
+    Happy = 0,
+    Content = 1,
+    Hungry = 2,
+    Sleepy = 3,
+    Grumpy = 4
+}
+
+// 桌宠每日互动任务槽位。
+public class CompanionQuestSlot {
+    public string QuestId;
+    public int TargetCount;
+    public int Progress;
+    public int RewardCoins;
+    public bool Claimed;
+
+    public CompanionQuestSlot(string questId, int targetCount, int rewardCoins) {
+        this.QuestId = questId != null ? questId : "";
+        this.TargetCount = targetCount > 0 ? targetCount : 1;
+        this.Progress = 0;
+        this.RewardCoins = rewardCoins > 0 ? rewardCoins : 0;
+        this.Claimed = false;
+    }
+
+    public bool IsCompleted() {
+        return this.Progress >= this.TargetCount;
+    }
+}
+
+// 桌宠系统体征情绪状态（用于驱动出汗/扇风/提醒清理内存/打盹等生动桌面反馈）。
+public static class CompanionVitalsMood {
+    public const int Calm = 0;
+    public const int Busy = 1;
+    public const int Overheated = 2;
+    public const int MemoryStressed = 3;
+    public const int SleepingAfk = 4;
+}
+
+// 实时主机体征快照。
+public class CompanionVitalsSnapshot {
+    public int LogicalCores;
+    public long TotalMemoryMb;
+    public long AvailableMemoryMb;
+    public int MemoryUsagePercent;
+    public int CpuUsagePercent;
+    public long SystemIdleMs;
+    public int Mood;
+}
+
+// 放置手作/泡茶工作台配方定义。
+public class CraftRecipeSpec {
+    public string RecipeId;
+    public string IngredientId;
+    public int IngredientCost;
+    public string OutputItemId;
+    public int DurationSec;
+
+    public CraftRecipeSpec(string recipeId, string ingredientId, int ingredientCost,
+                           string outputItemId, int durationSec) {
+        this.RecipeId = recipeId;
+        this.IngredientId = ingredientId;
+        this.IngredientCost = ingredientCost > 0 ? ingredientCost : 1;
+        this.OutputItemId = outputItemId;
+        this.DurationSec = durationSec > 0 ? durationSec : 60;
+    }
+}
+
+// 每日任务条目。
+public class DailyQuestEntry {
+    public string Id;
+    public string Title;
+    public int Progress;
+    public int Target;
+    public int RewardCoins;
+    public bool Completed;
+
+    public DailyQuestEntry(string id, string title, int target, int rewardCoins) {
+        this.Id = id != null ? id : "";
+        this.Title = title != null ? title : "";
+        this.Progress = 0;
+        this.Target = target > 0 ? target : 1;
+        this.RewardCoins = rewardCoins > 0 ? rewardCoins : 0;
+        this.Completed = false;
+    }
+}
+
+// 每日运势/鼓励签文卡片记录。
+public class FortuneCardRecord {
+    public int DayIndex;
+    public int CardId;
+    public string Text;
+
+    public FortuneCardRecord(int dayIndex, int cardId, string text) {
+        this.DayIndex = dayIndex;
+        this.CardId = cardId;
+        this.Text = text;
+    }
+}
+
+// 扭蛋奖池单品记录（rarity: 0=Common, 1=Rare, 2=Epic）。
+public class GachaPrizeItem {
+    public string ItemId;
+    public int Rarity;
+    public int Weight;
+
+    public GachaPrizeItem(string itemId, int rarity, int weight) {
+        this.ItemId = itemId != null ? itemId : "";
+        this.Rarity = rarity;
+        this.Weight = weight > 0 ? weight : 1;
+    }
+}
+
+// 桌面伴侣成长里程碑规则条目。
+public class MilestoneRuleSpec {
+    public string MilestoneId;
+    public int TargetMinutes;
+    public int RewardPoints;
+    public bool Unlocked;
+
+    public MilestoneRuleSpec(string milestoneId, int targetMinutes, int rewardPoints) {
+        this.MilestoneId = milestoneId;
+        this.TargetMinutes = targetMinutes > 0 ? targetMinutes : 30;
+        this.RewardPoints = rewardPoints > 0 ? rewardPoints : 10;
+        this.Unlocked = false;
+    }
+}
+
+// 桌宠亲密度羁绊等级。
+public enum PetBondTier {
+    Stranger = 0,
+    Buddy = 1,
+    CloseFriend = 2,
+    Soulmate = 3
+}
+
+// 已拥有商品数量账本项。
+public class PetInventoryEntry {
+    public string ItemId;
+    public int Count;
+
+    public PetInventoryEntry(string itemId, int count) {
+        this.ItemId = itemId != null ? itemId : "";
+        this.Count = count;
+    }
+}
+
+// 桌宠商店货架单品条目。
+public class PetShopItem {
+    public string ItemId;
+    public int PriceCoins;
+    public int MinAffinityLevel;
+    public int StockRemaining; // -1 表示不限量
+    public bool IsPermanentCosmetic;
+    public int DiscountPercent; // 0..90
+
+    public PetShopItem(string itemId, int priceCoins, int minAffinityLevel,
+                       int stockRemaining, bool isPermanentCosmetic, int discountPercent) {
+        this.ItemId = itemId != null ? itemId : "";
+        this.PriceCoins = priceCoins >= 0 ? priceCoins : 0;
+        this.MinAffinityLevel = minAffinityLevel >= 0 ? minAffinityLevel : 0;
+        this.StockRemaining = stockRemaining;
+        this.IsPermanentCosmetic = isPermanentCosmetic;
+        this.DiscountPercent = discountPercent < 0 ? 0 : (discountPercent > 90 ? 90 : discountPercent);
+    }
+}

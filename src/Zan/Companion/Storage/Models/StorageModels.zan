@@ -1,0 +1,109 @@
+namespace Zan.Companion.Storage;
+
+// 剪贴板历史条目。
+public class ClipboardEntryCard {
+    public string Content;
+    public bool Pinned;
+
+    public ClipboardEntryCard(string content) {
+        this.Content = content;
+        this.Pinned = false;
+    }
+}
+
+// 剪贴板历史/快捷片段条目。
+public class ClipboardSnippetEntry {
+    public int Id;
+    public string Text;
+    public bool Pinned;
+
+    public ClipboardSnippetEntry(int id, string text, bool pinned) {
+        this.Id = id;
+        this.Text = text != null ? text : "";
+        this.Pinned = pinned;
+    }
+}
+
+// 本地桌宠行为审计事件记录。
+public class CompanionAuditEntry {
+    public long TimestampMs;
+    public string Category;
+    public string Detail;
+
+    public CompanionAuditEntry(long timestampMs, string category, string detail) {
+        this.TimestampMs = timestampMs;
+        this.Category = category != null ? category : "";
+        this.Detail = detail != null ? detail : "";
+    }
+}
+
+// 桌面伴侣轻量便签条目。
+public class DeskStickyNote {
+    public int NoteId;
+    public string Text;
+    public string ColorTag;
+    public bool Pinned;
+    public bool Archived;
+    public long UpdatedAtMs;
+
+    public DeskStickyNote(int noteId, string text, string colorTag, long updatedAtMs) {
+        this.NoteId = noteId;
+        this.Text = text;
+        this.ColorTag = colorTag;
+        this.Pinned = false;
+        this.Archived = false;
+        this.UpdatedAtMs = updatedAtMs;
+    }
+}
+
+public class MoodJournalEntry {
+    public int DayIndex;
+    public int MoodScore;
+    public string Note;
+
+    public MoodJournalEntry(int dayIndex, int moodScore, string note) {
+        this.DayIndex = dayIndex;
+        this.MoodScore = moodScore;
+        this.Note = note == null ? "" : note;
+    }
+}
+
+public class PreferenceEntry {
+    public string Key;
+    public string Value;
+
+    public PreferenceEntry(string key, string value) {
+        this.Key = key == null ? "" : key;
+        this.Value = value == null ? "" : value;
+    }
+}
+
+// 存档备份槽位快照。
+public class SaveBackupSlot {
+    public int Version;
+    public long TimestampSec;
+    public string Payload;
+    public long Checksum;
+
+    public SaveBackupSlot(int version, long timestampSec, string payload, long checksum) {
+        this.Version = version;
+        this.TimestampSec = timestampSec;
+        this.Payload = payload != null ? payload : "";
+        this.Checksum = checksum;
+    }
+}
+
+// 桌面伴侣便签条目。
+public class StickyNoteItem {
+    public int NoteId;
+    public string Text;
+    public bool Pinned;
+    public bool Completed;
+
+    public StickyNoteItem(int noteId, string text) {
+        this.NoteId = noteId;
+        this.Text = text;
+        this.Pinned = false;
+        this.Completed = false;
+    }
+}

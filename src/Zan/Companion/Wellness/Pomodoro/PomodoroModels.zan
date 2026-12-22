@@ -1,5 +1,18 @@
 namespace Zan.Companion.Wellness;
 
+public enum PomoPhaseKind {
+    Focus = 0,
+    ShortBreak = 1,
+    LongBreak = 2
+}
+
+// 番茄钟当前所处阶段。
+public enum PomodoroCycleStage {
+    Focus = 0,
+    ShortBreak = 1,
+    LongBreak = 2
+}
+
 // 番茄钟专注周期阶段常量。
 public static class PomodoroPhase {
     public const int Stopped = 0;

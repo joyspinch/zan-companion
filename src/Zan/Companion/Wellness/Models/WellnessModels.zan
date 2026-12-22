@@ -1,0 +1,195 @@
+namespace Zan.Companion.Wellness;
+
+// 桌面陪伴闹钟/日程提醒条目。
+public class CompanionAlarmEntry {
+    public int Id;
+    public string Label;
+    public int Hour;
+    public int Minute;
+    public int WeekdayMask; // bit 0..6 对应周日..周六（127=每天）
+    public bool Enabled;
+    public bool IgnoreQuietHours;
+    public int SnoozeUntilMinuteOfDay;
+    public int LastTriggeredDayIndex;
+
+    public CompanionAlarmEntry(int id, string label, int hour, int minute, int weekdayMask, bool ignoreQuietHours) {
+        this.Id = id;
+        this.Label = label != null ? label : "";
+        this.Hour = hour;
+        this.Minute = minute;
+        this.WeekdayMask = weekdayMask;
+        this.Enabled = true;
+        this.IgnoreQuietHours = ignoreQuietHours;
+        this.SnoozeUntilMinuteOfDay = -1;
+        this.LastTriggeredDayIndex = -1000;
+    }
+}
+
+// 桌面伴侣提醒任务条目。
+public class CompanionReminderItem {
+    public string ReminderId;
+    public string Message;
+    public long NextTriggerMs;
+    public long RepeatIntervalMs; // 0 = 一次性提醒
+    public bool Active;
+    public int TriggerCount;
+
+    public CompanionReminderItem(string reminderId, string message, long nextTriggerMs, long repeatIntervalMs) {
+        this.ReminderId = reminderId != null ? reminderId : "";
+        this.Message = message != null ? message : "";
+        this.NextTriggerMs = nextTriggerMs;
+        this.RepeatIntervalMs = repeatIntervalMs > 0L ? repeatIntervalMs : 0L;
+        this.Active = true;
+        this.TriggerCount = 0;
+    }
+}
+
+// 24 小时作息生物钟单个时段定义（支持跨午夜区间，例如 23:00..07:00 即 1380..420）。
+public class CompanionRoutineSlot {
+    public string ActivityName;
+    public int StartMinute; // 0..1439
+    public int EndMinute;   // 0..1439
+
+    public CompanionRoutineSlot(string activityName, int startMinute, int endMinute) {
+        this.ActivityName = activityName != null ? activityName : "";
+        this.StartMinute = startMinute;
+        this.EndMinute = endMinute;
+    }
+
+    public bool ContainsMinute(int minuteOfDay) {
+        if (this.StartMinute <= this.EndMinute) {
+            return minuteOfDay >= this.StartMinute && minuteOfDay < this.EndMinute;
+        }
+        // 跨午夜区间（如 1380..420）
+        return minuteOfDay >= this.StartMinute || minuteOfDay < this.EndMinute;
+    }
+}
+
+// 桌面便签 / 每日打卡习惯条目。
+public class CompanionTodoItem {
+    public int Id;
+    public string Title;
+    public bool IsDailyHabit;
+    public bool Pinned;
+    public bool Completed;
+    public int StreakDays;
+    public int LastCompletedDayIndex;
+
+    public CompanionTodoItem(int id, string title, bool isDailyHabit, bool pinned) {
+        this.Id = id;
+        this.Title = title != null ? title : "";
+        this.IsDailyHabit = isDailyHabit;
+        this.Pinned = pinned;
+        this.Completed = false;
+        this.StreakDays = 0;
+        this.LastCompletedDayIndex = -1000;
+    }
+}
+
+// 预设倒计时项。
+public class CountdownTimerPreset {
+    public string PresetId;
+    public int DurationSeconds;
+
+    public CountdownTimerPreset(string presetId, int durationSeconds) {
+        this.PresetId = presetId;
+        this.DurationSeconds = durationSeconds > 0 ? durationSeconds : 60;
+    }
+}
+
+// 一天作息时段常量（驱动桌宠问候语、光照色调与作息动画）。
+public static class DayPeriod {
+    public const int Dawn = 0;       // 05:00 - 07:59
+    public const int Morning = 1;    // 08:00 - 11:59
+    public const int Afternoon = 2;  // 12:00 - 17:59
+    public const int Evening = 3;    // 18:00 - 22:59
+    public const int LateNight = 4;  // 23:00 - 04:59
+}
+
+// 单条专注中断归因记录。
+public class DistractionInterruptEntry {
+    public string Reason;
+    public bool IsExternal;
+    public int LostSeconds;
+
+    public DistractionInterruptEntry(string reason, bool isExternal, int lostSeconds) {
+        this.Reason = reason;
+        this.IsExternal = isExternal;
+        this.LostSeconds = lostSeconds > 0 ? lostSeconds : 0;
+    }
+}
+
+// 桌宠提醒紧急度分级。
+public enum DndAlertLevel {
+    Casual = 0,
+    Important = 1,
+    Critical = 2
+}
+
+// 静默勿扰策略裁决结果。
+public enum DndDeliveryAction {
+    PopupWithSound = 0,
+    SilentToast = 1,
+    SuppressToTray = 2
+}
+
+public class HabitCheckinItem {
+    public string HabitId;
+    public int CurrentStreak;
+    public int BestStreak;
+    public int LastCheckedDay;
+    public int TotalCompletions;
+
+    public HabitCheckinItem(string habitId) {
+        this.HabitId = habitId == null ? "" : habitId;
+        this.CurrentStreak = 0;
+        this.BestStreak = 0;
+        this.LastCheckedDay = -999999;
+        this.TotalCompletions = 0;
+    }
+}
+
+// 番茄钟专注阶段枚举。
+public enum HabitFocusPhase {
+    Idle = 0,
+    Focus = 1,
+    ShortBreak = 2,
+    LongBreak = 3
+}
+
+// 笔记本省电多级空闲休眠阶段。
+public enum IdleSleepStage {
+    Awake = 0,
+    Drowsy = 1,
+    Sleeping = 2,
+    DeepHibernate = 3
+}
+
+// 每日微目标项。
+public class MicroGoalItem {
+    public string Title;
+    public bool Completed;
+
+    public MicroGoalItem(string title) {
+        this.Title = title;
+        this.Completed = false;
+    }
+}
+
+// 日历会议时段记录。
+public class ScheduledMeetingWindow {
+    public int StartMinute;
+    public int EndMinute;
+
+    public ScheduledMeetingWindow(int startMinute, int endMinute) {
+        this.StartMinute = startMinute;
+        this.EndMinute = endMinute;
+    }
+}
+
+public enum SleepReminderStage {
+    Awake = 0,
+    WindDown = 1,
+    Bedtime = 2,
+    LateNightLock = 3
+}

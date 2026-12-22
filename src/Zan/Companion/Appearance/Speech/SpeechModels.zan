@@ -1,0 +1,78 @@
+namespace Zan.Companion.Appearance;
+
+// 商业专注白噪音/氛围混音通道（雨声 / 咖啡馆 / 壁炉 / 键盘声 / 海浪等）。
+public class AmbientSoundChannel {
+    public string Name;
+    public float Gain;
+    public bool Enabled;
+
+    public AmbientSoundChannel(string name, float gain, bool enabled) {
+        this.Name = name != null ? name : "";
+        this.Gain = gain < 0.0f ? 0.0f : (gain > 1.0f ? 1.0f : gain);
+        this.Enabled = enabled;
+    }
+}
+
+// 内置 Lo-Fi / 专注电台频道。
+public class RadioStationChannel {
+    public string StationId;
+    public string Title;
+    public bool Favorite;
+
+    public RadioStationChannel(string stationId, string title) {
+        this.StationId = stationId;
+        this.Title = title;
+        this.Favorite = false;
+    }
+}
+
+// 单条桌宠对话气泡项。
+public class SpeechBubbleItem {
+    public string Category;
+    public string Text;
+    public int Priority;
+    public int DurationMs;
+    public long ShownAtMs;
+
+    public SpeechBubbleItem(string category, string text, int priority, int durationMs) {
+        this.Category = category != null ? category : "";
+        this.Text = text != null ? text : "";
+        this.Priority = priority;
+        this.DurationMs = durationMs > 0 ? durationMs : 3000;
+        this.ShownAtMs = 0;
+    }
+}
+
+// 气泡分类冷却记录。
+public class SpeechCategoryCooldown {
+    public string Category;
+    public long NextAllowedSec;
+
+    public SpeechCategoryCooldown(string category, long nextAllowedSec) {
+        this.Category = category;
+        this.NextAllowedSec = nextAllowedSec;
+    }
+}
+
+// 桌宠对话气泡优先级常量。
+public static class SpeechPriority {
+    public const int Ambient = 0;      // 闲聊/自言自语
+    public const int Interaction = 1;  // 抚摸/喂食反馈
+    public const int Alert = 2;        // 番茄钟/久坐/低电提醒
+    public const int SystemUrgent = 3; // 最高优先级系统提示
+}
+
+// 桌宠对话气泡条目。
+public class VoiceBubbleEntry {
+    public string Category;
+    public string Text;
+    public int Priority; // 0=Ambient, 1=Reminder, 2=Interactive, 3=Urgent
+    public int DurationSec;
+
+    public VoiceBubbleEntry(string category, string text, int priority, int durationSec) {
+        this.Category = category != null ? category : "general";
+        this.Text = text != null ? text : "";
+        this.Priority = priority;
+        this.DurationSec = durationSec > 0 ? durationSec : 4;
+    }
+}

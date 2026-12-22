@@ -1,0 +1,33 @@
+namespace Zan.Companion.Wellness;
+
+// 引导呼吸阶段。
+public enum BreathingCadencePhase {
+    Inhale = 0,
+    HoldIn = 1,
+    Exhale = 2,
+    HoldOut = 3
+}
+
+// 20-20-20 护眼休息状态。
+public enum EyeRestPhase {
+    Working = 0,
+    BreakDue = 1,
+    Resting = 2
+}
+
+// 20-20-20 护眼提醒状态。
+public enum EyeRestStage {
+    Working = 0,
+    RestPrompted = 1
+}
+
+// 办公微拉伸动作卡片。
+public class StretchExerciseCard {
+    public string ExerciseId;
+    public int HoldSeconds;
+
+    public StretchExerciseCard(string exerciseId, int holdSeconds) {
+        this.ExerciseId = exerciseId;
+        this.HoldSeconds = holdSeconds > 0 ? holdSeconds : 30;
+    }
+}

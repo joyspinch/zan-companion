@@ -1,0 +1,65 @@
+namespace Zan.Companion.Gameplay;
+
+// 单个放置花盆槽位。
+public class IdleCropSlot {
+    public int SlotIndex;
+    public string SeedId;
+    public IdleCropState State;
+    public double GrowthProgress; // [0..1]
+    public double Moisture;       // [0..1]
+    public double RequiredMinutes;
+
+    public IdleCropSlot(int slotIndex) {
+        this.SlotIndex = slotIndex;
+        this.SeedId = "";
+        this.State = IdleCropState.Empty;
+        this.GrowthProgress = 0.0;
+        this.Moisture = 0.0;
+        this.RequiredMinutes = 60.0;
+    }
+}
+
+// 桌面放置窗台花盆作物状态。
+public enum IdleCropState {
+    Empty = 0,
+    Growing = 1,
+    Mature = 2
+}
+
+// 放置类/挂机桌宠产线节点定义。
+public class IdleGeneratorEntry {
+    public string Id;
+    public string Name;
+    public double BaseCost;
+    public double CostGrowth;
+    public double BaseRatePerSec;
+    public int Owned;
+    public double Multiplier;
+
+    public IdleGeneratorEntry(string id, string name, double baseCost, double costGrowth, double baseRatePerSec) {
+        this.Id = id != null ? id : "";
+        this.Name = name != null ? name : "";
+        this.BaseCost = baseCost > 0.0 ? baseCost : 10.0;
+        this.CostGrowth = costGrowth > 1.0 ? costGrowth : 1.15;
+        this.BaseRatePerSec = baseRatePerSec >= 0.0 ? baseRatePerSec : 0.0;
+        this.Owned = 0;
+        this.Multiplier = 1.0;
+    }
+}
+
+// 离线/挂机收益核算结果。
+public class IdleRewardResult {
+    public long RawElapsedSeconds;
+    public long EffectiveSeconds;
+    public double Reward;
+    public bool WasCapped;
+    public bool ClockRollbackDetected;
+
+    public IdleRewardResult(long rawSec, long effSec, double reward, bool capped, bool rollback) {
+        this.RawElapsedSeconds = rawSec;
+        this.EffectiveSeconds = effSec;
+        this.Reward = reward;
+        this.WasCapped = capped;
+        this.ClockRollbackDetected = rollback;
+    }
+}

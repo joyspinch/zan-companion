@@ -11,3 +11,106 @@ public static class CompanionPlatformRegistry {
         return new LinuxCompanionPlatform();
     }
 }
+
+// OpenHarmony / HarmonyOS 平台桌面伴侣适配器实现（独立文件，无跨平台分支）。
+public class HarmonyOsCompanionPlatform : ICompanionPlatformAdapter {
+    public string OsName() { return "ohos"; }
+    public string PrimaryModifier() { return "Ctrl"; }
+    public string TrayInteraction() { return "DockBadgeCard"; }
+    public string AutostartMechanism() { return "OhosAbilityKeepAlive"; }
+    public int TopBarInsetPx() { return 36; }
+    public int BottomBarInsetPx() { return 48; }
+    public bool SupportsBackdropBlur() { return true; }
+
+    public string FormatShortcut(string keyName) {
+        return "Ctrl+" + (keyName == null ? "" : keyName);
+    }
+
+    public string ResolveStorageDir(string appName, string bucket) {
+        string app = (appName == null || appName.Length == 0) ? "ZanCompanion" : appName;
+        string b = (bucket == null || bucket.Length == 0) ? "config" : bucket;
+        if (b == "cache") { return "/data/storage/el2/base/cache/" + app; }
+        return "/data/storage/el2/base/files/" + app + "/" + b;
+    }
+}
+
+// 商业桌面伴侣跨平台 OS 适配器统一接口（各平台独立文件实现，消除业务层 if (os == ...) 堆叠）。
+public interface ICompanionPlatformAdapter {
+    string OsName();
+    string PrimaryModifier();
+    string TrayInteraction();
+    string AutostartMechanism();
+    int TopBarInsetPx();
+    int BottomBarInsetPx();
+    bool SupportsBackdropBlur();
+    string FormatShortcut(string keyName);
+    string ResolveStorageDir(string appName, string bucket);
+}
+
+// Linux 桌面平台（X11/Wayland + XDG + StatusNotifierItem）伴侣适配器实现。
+public class LinuxCompanionPlatform : ICompanionPlatformAdapter {
+    public string OsName() { return "linux"; }
+    public string PrimaryModifier() { return "Ctrl"; }
+    public string TrayInteraction() { return "StatusNotifierItem"; }
+    public string AutostartMechanism() { return "XdgAutostartDesktop"; }
+    public int TopBarInsetPx() { return 28; }
+    public int BottomBarInsetPx() { return 0; }
+    public bool SupportsBackdropBlur() { return false; }
+
+    public string FormatShortcut(string keyName) {
+        return "Ctrl+" + (keyName == null ? "" : keyName);
+    }
+
+    public string ResolveStorageDir(string appName, string bucket) {
+        string app = (appName == null || appName.Length == 0) ? "ZanCompanion" : appName;
+        string b = (bucket == null || bucket.Length == 0) ? "config" : bucket;
+        if (b == "cache") { return "$XDG_CACHE_HOME/" + app; }
+        if (b == "logs") { return "$XDG_STATE_HOME/" + app + "/logs"; }
+        return "$XDG_CONFIG_HOME/" + app + "/" + b;
+    }
+}
+
+// macOS 平台桌面伴侣适配器实现（独立文件，无跨平台分支）。
+public class MacOsCompanionPlatform : ICompanionPlatformAdapter {
+    public string OsName() { return "macos"; }
+    public string PrimaryModifier() { return "Cmd"; }
+    public string TrayInteraction() { return "MenuBarPopover"; }
+    public string AutostartMechanism() { return "LaunchAgentPlist"; }
+    public int TopBarInsetPx() { return 24; }
+    public int BottomBarInsetPx() { return 64; }
+    public bool SupportsBackdropBlur() { return true; }
+
+    public string FormatShortcut(string keyName) {
+        return "Cmd+" + (keyName == null ? "" : keyName);
+    }
+
+    public string ResolveStorageDir(string appName, string bucket) {
+        string app = (appName == null || appName.Length == 0) ? "ZanCompanion" : appName;
+        string b = (bucket == null || bucket.Length == 0) ? "config" : bucket;
+        if (b == "cache") { return "~/Library/Caches/" + app; }
+        if (b == "logs") { return "~/Library/Logs/" + app; }
+        return "~/Library/Application Support/" + app + "/" + b;
+    }
+}
+
+// Windows 平台桌面伴侣适配器实现（独立文件，无跨平台分支）。
+public class WindowsCompanionPlatform : ICompanionPlatformAdapter {
+    public string OsName() { return "windows"; }
+    public string PrimaryModifier() { return "Ctrl"; }
+    public string TrayInteraction() { return "TrayLeftClick"; }
+    public string AutostartMechanism() { return "RegistryRun"; }
+    public int TopBarInsetPx() { return 0; }
+    public int BottomBarInsetPx() { return 48; }
+    public bool SupportsBackdropBlur() { return true; }
+
+    public string FormatShortcut(string keyName) {
+        return "Ctrl+" + (keyName == null ? "" : keyName);
+    }
+
+    public string ResolveStorageDir(string appName, string bucket) {
+        string app = (appName == null || appName.Length == 0) ? "ZanCompanion" : appName;
+        string b = (bucket == null || bucket.Length == 0) ? "config" : bucket;
+        if (b == "cache") { return "%LOCALAPPDATA%/" + app + "/cache"; }
+        return "%APPDATA%/" + app + "/" + b;
+    }
+}

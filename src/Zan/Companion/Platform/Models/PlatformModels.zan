@@ -1,0 +1,202 @@
+using System;
+
+namespace Zan.Companion.Platform;
+
+// 统一跨平台桌面伴侣 OS 能力描述档案：
+// 屏蔽 Windows / macOS / Linux / OpenHarmony 在主修饰键、托盘交互、自启动机制、
+// 顶部菜单栏/底部任务栏安全边距与配置根目录上的差异。
+public class CompanionOsCapabilityProfile {
+    public DesktopOsFamily OsFamily;
+    public string PrimaryModifierKey;
+    public string TrayActivationMode;
+    public string AutostartBackend;
+    public string ConfigRootConvention;
+    public int TopBarInsetLogicalPx;
+    public int BottomBarInsetLogicalPx;
+    public int MaxToastTitleChars;
+    public int MaxToastActions;
+
+    public CompanionOsCapabilityProfile(DesktopOsFamily osFamily, string primaryModifierKey,
+    string trayActivationMode, string autostartBackend, string configRootConvention,
+    int topBarInset, int bottomBarInset, int maxToastTitleChars, int maxToastActions) {
+        this.OsFamily = osFamily;
+        this.PrimaryModifierKey = primaryModifierKey;
+        this.TrayActivationMode = trayActivationMode;
+        this.AutostartBackend = autostartBackend;
+        this.ConfigRootConvention = configRootConvention;
+        this.TopBarInsetLogicalPx = topBarInset;
+        this.BottomBarInsetLogicalPx = bottomBarInset;
+        this.MaxToastTitleChars = maxToastTitleChars;
+        this.MaxToastActions = maxToastActions;
+    }
+
+    public static DesktopOsFamily DetectCurrentOs() {
+        if (OperatingSystem.IsOhos()) { return DesktopOsFamily.HarmonyOS; }
+        if (OperatingSystem.IsMacOS()) { return DesktopOsFamily.MacOS; }
+        if (OperatingSystem.IsWindows()) { return DesktopOsFamily.Windows; }
+        if (OperatingSystem.IsLinux()) { return DesktopOsFamily.Linux; }
+        return DesktopOsFamily.Unknown;
+    }
+
+    public static CompanionOsCapabilityProfile ForOs(DesktopOsFamily os) {
+        if (os == DesktopOsFamily.MacOS) {
+            return new CompanionOsCapabilityProfile(os, "Cmd", "MenuBarPopover",
+                "LaunchAgentPlist", "~/Library/Application Support", 24, 64, 48, 2);
+        }
+        if (os == DesktopOsFamily.Linux) {
+            return new CompanionOsCapabilityProfile(os, "Ctrl", "StatusNotifierItem",
+                "XdgAutostartDesktop", "$XDG_CONFIG_HOME", 28, 0, 64, 3);
+        }
+        if (os == DesktopOsFamily.HarmonyOS) {
+            return new CompanionOsCapabilityProfile(os, "Ctrl", "DockBadgeCard",
+                "OhosAbilityKeepAlive", "/data/storage/el2/base/files", 36, 48, 40, 2);
+        }
+        return new CompanionOsCapabilityProfile(DesktopOsFamily.Windows, "Ctrl", "TrayLeftClick",
+            "RegistryRun", "%APPDATA%", 0, 48, 64, 3);
+    }
+
+    public string FormatShortcutLabel(string keyToken) {
+        string k = keyToken == null ? "" : keyToken;
+        return this.PrimaryModifierKey + "+" + k;
+    }
+}
+
+// 桌面陪伴基于系统资源遥测的实时情绪状态。
+public enum CompanionResourceMood {
+    Calm = 0,
+    Busy = 1,
+    Overheated = 2,
+    LowBattery = 3,
+    Charging = 4
+}
+
+// 跨平台桌面伴侣目标操作系统族（零 Win32 硬编码）。
+public enum DesktopOsFamily {
+    Windows = 0,
+    MacOS = 1,
+    Linux = 2,
+    HarmonyOS = 3,
+    Unknown = 4
+}
+
+// 拖放文件动作匹配规则。
+public class FileDropRule {
+    public string RuleId;
+    public string ActionName;
+    public string ExtensionsCsv; // 小写逗号分隔，如 ".png,.jpg,.webp"
+    public long MaxBytes;
+    public int Priority;
+
+    public FileDropRule(string ruleId, string actionName, string extensionsCsv,
+                        long maxBytes, int priority) {
+        this.RuleId = ruleId != null ? ruleId : "";
+        this.ActionName = actionName != null ? actionName : "";
+        this.ExtensionsCsv = extensionsCsv != null ? extensionsCsv.ToLower() : "";
+        this.MaxBytes = maxBytes > 0L ? maxBytes : 10485760L;
+        this.Priority = priority;
+    }
+}
+
+// Win32 全局热键修饰键常量（MOD_ALT / MOD_CONTROL / MOD_SHIFT / MOD_WIN / MOD_NOREPEAT）。
+public static class HotkeyModifiers {
+    public const uint None = 0x0000u;
+    public const uint Alt = 0x0001u;
+    public const uint Control = 0x0002u;
+    public const uint Shift = 0x0004u;
+    public const uint Win = 0x0008u;
+    public const uint NoRepeat = 0x4000u;
+}
+
+// 跨实例单进程 IPC 命令消息信封（副实例唤起主实例 / URL 协议回调 / 外部脚本触发桌宠动作）。
+public class IpcCommandMessage {
+    public string Command;
+    public string Payload;
+    public long TimestampMs;
+
+    public IpcCommandMessage(string command, string payload, long timestampMs) {
+        this.Command = command != null ? command : "";
+        this.Payload = payload != null ? payload : "";
+        this.TimestampMs = timestampMs;
+    }
+}
+
+// 免打扰折叠后的按来源摘要条目。
+public class NotificationDigestItem {
+    public string Source;
+    public string LatestMessage;
+    public int MaxPriority;
+    public int Count;
+
+    public NotificationDigestItem(string source, string message, int priority) {
+        this.Source = source != null ? source : "";
+        this.LatestMessage = message != null ? message : "";
+        this.MaxPriority = priority;
+        this.Count = 1;
+    }
+}
+
+// 全局热键绑定条目。
+public class ShortcutBinding {
+    public string ActionId;
+    public string NormalizedChord;
+
+    public ShortcutBinding(string actionId, string normalizedChord) {
+        this.ActionId = actionId;
+        this.NormalizedChord = normalizedChord;
+    }
+}
+
+// 系统电源与电池状态快照（由 Windows kernel32!GetSystemPowerStatus 采集，跨平台提供安全默认值）。
+public class SystemPowerInfo {
+    public bool OnAcPower;
+    public bool HasBattery;
+    public bool BatterySaverOn;
+    public int BatteryPercent; // 0..100，未知为 -1
+
+    public SystemPowerInfo() {
+        this.OnAcPower = true;
+        this.HasBattery = false;
+        this.BatterySaverOn = false;
+        this.BatteryPercent = -1;
+    }
+
+    public static SystemPowerInfo FromValues(bool onAcPower, bool hasBattery,
+                                             bool batterySaverOn, int batteryPercent) {
+        SystemPowerInfo p = new SystemPowerInfo();
+        p.OnAcPower = onAcPower;
+        p.HasBattery = hasBattery;
+        p.BatterySaverOn = batterySaverOn;
+        p.BatteryPercent = batteryPercent;
+        return p;
+    }
+}
+
+public class TrayMenuEntry {
+    public string ActionId;
+    public string Label;
+    public string Shortcut;
+    public bool IsSeparator;
+    public bool IsCheckable;
+    public bool Checked;
+    public bool Enabled;
+    public int InvokeCount;
+
+    public TrayMenuEntry(string actionId, string label, string shortcut, bool isCheckable, bool isChecked) {
+        this.ActionId = actionId == null ? "" : actionId;
+        this.Label = label == null ? "" : label;
+        this.Shortcut = shortcut == null ? "" : shortcut;
+        this.IsSeparator = false;
+        this.IsCheckable = isCheckable;
+        this.Checked = isChecked;
+        this.Enabled = true;
+        this.InvokeCount = 0;
+    }
+}
+
+// 桌面伴侣打字节奏活力档位（仅统计按键频次，绝不记录任何按键内容）。
+public enum TypingCadenceTier {
+    Idle = 0,
+    Steady = 1,
+    FlowState = 2,
+    Overdrive = 3
+}

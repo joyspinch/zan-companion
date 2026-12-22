@@ -1,0 +1,160 @@
+namespace Zan.Companion.Appearance;
+
+// 昼夜节律主题档位。
+public enum CircadianThemeMode {
+    Dawn = 0,
+    Daylight = 1,
+    Sunset = 2,
+    Midnight = 3
+}
+
+// 商业桌面陪伴前台应用上下文分类常量。
+public static class CompanionAppCategory {
+    public const int General = 0;
+    public const int Coding = 1;
+    public const int Gaming = 2;
+    public const int Meeting = 3;
+    public const int Media = 4;
+    public const int Browser = 5;
+}
+
+// 前台窗口标题/进程关键词规则项。
+public class CompanionAppContextRule {
+    public string KeywordLower;
+    public int Category;
+    public int Priority;
+    public bool SilentMode;
+    public bool LowPowerMode;
+    public string BehaviorTag;
+
+    public CompanionAppContextRule(string keyword, int category, int priority,
+                                   bool silentMode, bool lowPowerMode, string behaviorTag) {
+        this.KeywordLower = keyword != null ? keyword.ToLower() : "";
+        this.Category = category;
+        this.Priority = priority;
+        this.SilentMode = silentMode;
+        this.LowPowerMode = lowPowerMode;
+        this.BehaviorTag = behaviorTag != null ? behaviorTag : "idle";
+    }
+}
+
+// 桌宠装扮单品记录（帽子 / 服装 / 挂件 / 光环 / 桌面摆件）。
+public class CompanionCosmeticItem {
+    public string ItemId;
+    public string Slot;
+    public string DisplayName;
+    public int CoinCost;
+    public bool Unlocked;
+
+    public CompanionCosmeticItem(string itemId, string slot, string displayName, int coinCost, bool unlocked) {
+        this.ItemId = itemId != null ? itemId : "";
+        this.Slot = slot != null ? slot : "";
+        this.DisplayName = displayName != null ? displayName : "";
+        this.CoinCost = coinCost >= 0 ? coinCost : 0;
+        this.Unlocked = unlocked;
+    }
+}
+
+// 条件触发式气泡台词脚本条目。
+public class CompanionDialogueEntry {
+    public string Id;
+    public string Trigger;
+    public string Text;
+    public int MinHour;
+    public int MaxHour;
+    public int MinAffection;
+    public int Priority;
+    public float CooldownSec;
+    public float LastSpokenSec;
+
+    public CompanionDialogueEntry(string id, string trigger, string text,
+                                  int minHour, int maxHour, int minAffection,
+                                  int priority, float cooldownSec) {
+        this.Id = id != null ? id : "";
+        this.Trigger = trigger != null ? trigger : "";
+        this.Text = text != null ? text : "";
+        this.MinHour = minHour;
+        this.MaxHour = maxHour;
+        this.MinAffection = minAffection;
+        this.Priority = priority;
+        this.CooldownSec = cooldownSec >= 0.0f ? cooldownSec : 0.0f;
+        this.LastSpokenSec = -100000.0f;
+    }
+}
+
+// 前台应用感知陪伴模式常量。
+public static class CompanionMood {
+    public const int Default = 0;
+    public const int FocusCoding = 1;
+    public const int Browsing = 2;
+    public const int GamingQuiet = 3;
+    public const int MediaWatch = 4;
+}
+
+// 桌面天气联动枚举。
+public enum DesktopWeatherKind {
+    Sunny = 0,
+    Rainy = 1,
+    Snowy = 2,
+    Windy = 3
+}
+
+public class SkinSlotBinding {
+    public string SlotName;
+    public string CosmeticId;
+
+    public SkinSlotBinding(string slotName, string cosmeticId) {
+        this.SlotName = slotName == null ? "" : slotName;
+        this.CosmeticId = cosmeticId == null ? "" : cosmeticId;
+    }
+}
+
+// 桌宠主题包清单。
+public class ThemePackManifest {
+    public string ThemeId;
+    public bool IsDark;
+    public bool Unlocked;
+    public int AccentArgb;
+
+    public ThemePackManifest(string themeId, bool isDark, bool unlocked, int accentArgb) {
+        this.ThemeId = themeId != null ? themeId : "";
+        this.IsDark = isDark;
+        this.Unlocked = unlocked;
+        this.AccentArgb = accentArgb;
+    }
+}
+
+// 装扮方案预设（一键换装）。
+public class WardrobePreset {
+    public string PresetName;
+    public List<WardrobeSlotBinding> Bindings;
+
+    public WardrobePreset(string presetName) {
+        this.PresetName = presetName != null ? presetName : "";
+        this.Bindings = new List<WardrobeSlotBinding>();
+    }
+}
+
+// 装扮槽位与当前穿戴映射。
+public class WardrobeSlotBinding {
+    public string Slot;
+    public string ItemId;
+
+    public WardrobeSlotBinding(string slot, string itemId) {
+        this.Slot = slot;
+        this.ItemId = itemId;
+    }
+}
+
+// 天气驱动的伴侣穿搭与情绪建议结果。
+public class WeatherOutfitAdvice {
+    public string OutfitTag;
+    public bool CarryUmbrella;
+    public string MoodTag;
+
+    public WeatherOutfitAdvice(string outfitTag, bool carryUmbrella, string moodTag) {
+        this.OutfitTag = outfitTag;
+        this.CarryUmbrella = carryUmbrella;
+        this.MoodTag = moodTag;
+    }
+}

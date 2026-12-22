@@ -1,0 +1,156 @@
+using System;
+
+namespace Zan.Companion;
+
+// 动态穿透控制器中的实体命中热区（支持矩形与圆形角色轮廓）。
+public class CompanionHitZone {
+    public bool IsCircle;
+    public int X;
+    public int Y;
+    public int W;
+    public int H;
+    public int Radius;
+
+    public static CompanionHitZone Rect(int x, int y, int w, int h) {
+        CompanionHitZone z = new CompanionHitZone();
+        z.IsCircle = false;
+        z.X = x;
+        z.Y = y;
+        z.W = w;
+        z.H = h;
+        z.Radius = 0;
+        return z;
+    }
+
+    public static CompanionHitZone Circle(int cx, int cy, int radius) {
+        CompanionHitZone z = new CompanionHitZone();
+        z.IsCircle = true;
+        z.X = cx;
+        z.Y = cy;
+        z.W = 0;
+        z.H = 0;
+        z.Radius = radius;
+        return z;
+    }
+
+    public bool Contains(int px, int py) {
+        if (this.IsCircle) {
+            long dx = (long)(px - this.X);
+            long dy = (long)(py - this.Y);
+            long r = (long)this.Radius;
+            return r > 0 && (dx * dx + dy * dy <= r * r);
+        }
+        return px >= this.X && py >= this.Y
+            && px < this.X + this.W && py < this.Y + this.H;
+    }
+}
+
+public class DesktopWidgetRect {
+    public string WidgetId;
+    public int X;
+    public int Y;
+    public int Width;
+    public int Height;
+
+    public DesktopWidgetRect(string widgetId, int x, int y, int width, int height) {
+        this.WidgetId = widgetId == null ? "" : widgetId;
+        this.X = x;
+        this.Y = y;
+        this.Width = width > 1 ? width : 1;
+        this.Height = height > 1 ? height : 1;
+    }
+
+    public bool Overlaps(DesktopWidgetRect other) {
+        if (other == null) { return false; }
+        return this.X < (other.X + other.Width)
+            && (this.X + this.Width) > other.X
+            && this.Y < (other.Y + other.Height)
+            && (this.Y + this.Height) > other.Y;
+    }
+}
+
+// 桌面边缘停靠方位。
+public enum DockEdge {
+    None = 0,
+    Left = 1,
+    Right = 2,
+    Top = 3,
+    Bottom = 4
+}
+
+// 屏边/任务栏栖息巡逻行为状态。
+public enum EdgePerchBehavior {
+    Walking = 0,
+    Sitting = 1
+}
+
+// 桌宠低耗电自适应帧率档位。
+public enum PowerPacingMode {
+    Active60 = 0,
+    Normal30 = 1,
+    EcoIdle12 = 2,
+    Hibernated2 = 3
+}
+
+// 单个显示器可用工作区矩形（扣除任务栏区域）。
+public class ScreenWorkArea {
+    public int MonitorIndex;
+    public int Left;
+    public int Top;
+    public int Width;
+    public int Height;
+
+    public ScreenWorkArea(int monitorIndex, int left, int top, int width, int height) {
+        this.MonitorIndex = monitorIndex;
+        this.Left = left;
+        this.Top = top;
+        this.Width = width > 0 ? width : 1920;
+        this.Height = height > 0 ? height : 1080;
+    }
+
+    public int Right() { return this.Left + this.Width; }
+    public int Bottom() { return this.Top + this.Height; }
+}
+
+// 桌宠窗口边缘磁吸方位常量。
+public static class SnapEdge {
+    public const int None = 0;
+    public const int Left = 1;
+    public const int Right = 2;
+    public const int Top = 3;
+    public const int Bottom = 4;
+}
+
+// 桌面伴侣窗体磁吸停靠边缘类型。
+public enum SnapEdgeKind {
+    None = 0,
+    Left = 1,
+    Right = 2,
+    Top = 3,
+    Bottom = 4
+}
+
+// 磁吸与工作区钳制结算结果。
+public class SnapPointResult {
+    public int X;
+    public int Y;
+    public int MonitorIndex;
+    public SnapEdgeKind HorizontalEdge;
+    public SnapEdgeKind VerticalEdge;
+
+    public SnapPointResult(int x, int y, int monitorIndex, SnapEdgeKind hEdge, SnapEdgeKind vEdge) {
+        this.X = x;
+        this.Y = y;
+        this.MonitorIndex = monitorIndex;
+        this.HorizontalEdge = hEdge;
+        this.VerticalEdge = vEdge;
+    }
+}
+
+public enum WidgetDockAnchor {
+    TopLeft = 0,
+    TopRight = 1,
+    BottomLeft = 2,
+    BottomRight = 3,
+    Center = 4
+}
