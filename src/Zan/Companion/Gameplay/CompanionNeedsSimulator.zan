@@ -25,44 +25,38 @@ public class CompanionNeedsSimulator {
         this.HygieneDecayPerHour = 4.0f;
     }
 
-    private static float Clamp100(float v) {
-        if (v < 0.0f) { return 0.0f; }
-        if (v > 100.0f) { return 100.0f; }
-        return v;
-    }
-
     public void AdvanceHours(float hours) {
         if (hours <= 0.0f) { return; }
-        this.Hunger = Clamp100(this.Hunger - this.HungerDecayPerHour * hours);
-        this.Energy = Clamp100(this.Energy - this.EnergyDecayPerHour * hours);
-        this.Hygiene = Clamp100(this.Hygiene - this.HygieneDecayPerHour * hours);
+        this.Hunger = DetMath.Clamp(this.Hunger - this.HungerDecayPerHour * hours, 0.0f, 100.0f);
+        this.Energy = DetMath.Clamp(this.Energy - this.EnergyDecayPerHour * hours, 0.0f, 100.0f);
+        this.Hygiene = DetMath.Clamp(this.Hygiene - this.HygieneDecayPerHour * hours, 0.0f, 100.0f);
         float moodPenalty = this.Hunger < 25.0f ? 2.0f : 1.0f;
-        this.Mood = Clamp100(this.Mood - this.MoodDecayPerHour * moodPenalty * hours);
+        this.Mood = DetMath.Clamp(this.Mood - this.MoodDecayPerHour * moodPenalty * hours, 0.0f, 100.0f);
     }
 
     public void Feed(float nutrition) {
         if (nutrition <= 0.0f) { return; }
-        this.Hunger = Clamp100(this.Hunger + nutrition);
-        this.Mood = Clamp100(this.Mood + nutrition * 0.25f);
+        this.Hunger = DetMath.Clamp(this.Hunger + nutrition, 0.0f, 100.0f);
+        this.Mood = DetMath.Clamp(this.Mood + nutrition * 0.25f, 0.0f, 100.0f);
     }
 
     public void Rest(float recovery) {
         if (recovery <= 0.0f) { return; }
-        this.Energy = Clamp100(this.Energy + recovery);
-        this.Mood = Clamp100(this.Mood + recovery * 0.15f);
+        this.Energy = DetMath.Clamp(this.Energy + recovery, 0.0f, 100.0f);
+        this.Mood = DetMath.Clamp(this.Mood + recovery * 0.15f, 0.0f, 100.0f);
     }
 
     public void Play(float joy) {
         if (joy <= 0.0f) { return; }
-        this.Mood = Clamp100(this.Mood + joy);
-        this.Energy = Clamp100(this.Energy - joy * 0.3f);
-        this.Hygiene = Clamp100(this.Hygiene - joy * 0.15f);
+        this.Mood = DetMath.Clamp(this.Mood + joy, 0.0f, 100.0f);
+        this.Energy = DetMath.Clamp(this.Energy - joy * 0.3f, 0.0f, 100.0f);
+        this.Hygiene = DetMath.Clamp(this.Hygiene - joy * 0.15f, 0.0f, 100.0f);
     }
 
     public void Clean(float freshness) {
         if (freshness <= 0.0f) { return; }
-        this.Hygiene = Clamp100(this.Hygiene + freshness);
-        this.Mood = Clamp100(this.Mood + freshness * 0.1f);
+        this.Hygiene = DetMath.Clamp(this.Hygiene + freshness, 0.0f, 100.0f);
+        this.Mood = DetMath.Clamp(this.Mood + freshness * 0.1f, 0.0f, 100.0f);
     }
 
     public CompanionMoodState EvaluateMoodState() {

@@ -15,7 +15,7 @@ public class CompanionScreenEdgePerch {
     public CompanionScreenEdgePerch(double minX, double maxX, double startX, double speedPxPerSec) {
         this.MinX = minX;
         this.MaxX = maxX > minX ? maxX : minX + 100.0;
-        this.PosX = ClampX(startX, this.MinX, this.MaxX);
+        this.PosX = DetMath.Clamp(startX, this.MinX, this.MaxX);
         this.WalkSpeedPxPerSec = speedPxPerSec > 1.0 ? speedPxPerSec : 60.0;
         this.FacingDir = 1;
         this.Behavior = EdgePerchBehavior.Walking;
@@ -27,7 +27,7 @@ public class CompanionScreenEdgePerch {
     public void UpdateBounds(double minX, double maxX) {
         this.MinX = minX;
         this.MaxX = maxX > minX ? maxX : minX + 100.0;
-        this.PosX = ClampX(this.PosX, this.MinX, this.MaxX);
+        this.PosX = DetMath.Clamp(this.PosX, this.MinX, this.MaxX);
     }
 
     public void Step(double dtSec) {
@@ -54,9 +54,4 @@ public class CompanionScreenEdgePerch {
         }
     }
 
-    private static double ClampX(double x, double lo, double hi) {
-        if (x < lo) { return lo; }
-        if (x > hi) { return hi; }
-        return x;
-    }
 }

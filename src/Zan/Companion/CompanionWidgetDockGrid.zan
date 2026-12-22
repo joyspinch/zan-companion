@@ -60,9 +60,6 @@ public class CompanionWidgetDockGrid {
     }
 
     private static int Clamp(int v, int lo, int hi) {
-        if (hi < lo) { return lo; }
-        if (v < lo) { return lo; }
-        if (v > hi) { return hi; }
-        return v;
+        return hi < lo ? lo : DetMath.Clamp(v, lo, hi);
     }
 }
